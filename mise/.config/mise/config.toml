@@ -11,7 +11,7 @@ terraform = "latest"
 uv = "latest"
 
 # Agents
-"aqua:anomalyco/opencode" = "latest"
+"opencode" = "latest"
 
 # Formatters and linters
 "npm:prettier" = "latest"
