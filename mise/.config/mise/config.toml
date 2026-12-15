@@ -13,6 +13,9 @@ uv = "latest"
 # Agents
 "opencode" = "latest"
 
+# MCP servers
+"pypi:serena-agent" = { version = "2.1.0", python = "3.13" }
+
 # Formatters and linters
 "npm:prettier" = "latest"
 "aqua:astral-sh/ruff" = "latest"
