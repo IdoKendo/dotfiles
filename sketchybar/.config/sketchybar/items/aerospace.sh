@@ -34,4 +34,4 @@ sketchybar --add bracket left_pill_bg apple_logo $AGGREGATED front_app \
                               background.height=36 \
                               background.padding_left=3 \
                               background.padding_right=3 \
-                              background.blur_radius=20
+                              blur_radius=20
