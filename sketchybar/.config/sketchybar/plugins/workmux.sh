@@ -6,10 +6,11 @@ export LC_ALL=en_US.UTF-8
 set -o pipefail
 
 counts=$(workmux status --all --json | jq -r '
-  [.agents[] | select(.agent_kind == "opencode")] |
-  [(map(select(.status == "waiting")) | length),
+  .agents |
+  map(select(.agent_kind == "opencode")) as $opencode |
+  [($opencode | map(select(.status == "waiting")) | length),
    (map(select(.status == "working")) | length),
-   (map(select(.status == "done" and .elapsed_secs < 300 and .elapsed_secs != null)) | length)]
+   ($opencode | map(select(.status == "done" and .elapsed_secs < 300 and .elapsed_secs != null)) | length)]
   | @tsv
 ') || counts="0 0 0"
 
