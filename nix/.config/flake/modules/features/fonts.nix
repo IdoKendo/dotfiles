@@ -5,6 +5,7 @@ let
     {
       fonts.packages = with pkgs; [
         nerd-fonts.caskaydia-mono
+        (google-fonts.override { fonts = [ "Cousine" ]; })
       ];
     };
 in

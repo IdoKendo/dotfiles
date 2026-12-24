@@ -2,6 +2,7 @@ theme = TokyoNight
 
 # Font
 font-family = CaskaydiaMono Nerd Font
+font-codepoint-map = U+0590-U+05FF,U+FB1D-U+FB4F=Cousine
 font-style = Regular
 font-size = 20
 
