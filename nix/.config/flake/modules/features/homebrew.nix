@@ -25,6 +25,10 @@
             trusted = true;
           }
           {
+            name = "multica-ai/tap";
+            trusted = true;
+          }
+          {
             name = "nikitabobko/tap";
             trusted = true;
           }
@@ -32,6 +36,7 @@
         brews = [
           "postgresql@16"
           "FelixKratz/formulae/sketchybar"
+          "multica-ai/tap/multica"
         ];
         casks = [
           "codexbar"
