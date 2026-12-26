@@ -3,6 +3,7 @@
   flake.modules.darwin.workstation = {
     imports = [
       self.modules.darwin.nix-policy
+      self.modules.darwin.overlays
       self.modules.darwin.local-authentication
       self.modules.darwin.desktop-preferences
       self.modules.darwin.application-integration
