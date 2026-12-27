@@ -29,7 +29,6 @@ fi
 alias v="nvim --listen \"/tmp/nvim-$USER-$TMUX_PANE.sock\""
 alias vim="nvim --listen \"/tmp/nvim-$USER-$TMUX_PANE.sock\""
 alias vimdiff="nvim --listen \"/tmp/nvim-$USER-$TMUX_PANE.sock\" -d"
-alias vv="fd --type f --hidden --exclude .git | fzf-tmux -p --reverse | xargs nvim --listen \"/tmp/nvim-$USER-$TMUX_PANE.sock\""
 alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
 alias :q="exit"
 alias idokendo="tmux new-session -A -s idokendo"
@@ -55,6 +54,15 @@ if (( ${+commands[wl-copy]} )); then
 elif (( ${+commands[pbcopy]} )); then
     alias -g CP='| pbcopy'
 fi
+
+# =============================================================================
+# Neovim File Picker - open a file selected with fzf-tmux
+# =============================================================================
+vv() {
+    local file
+    file=$(fd --type f --hidden --exclude .git | fzf-tmux -p --reverse) || return
+    nvim --listen "/tmp/nvim-$USER-$TMUX_PANE.sock" -- "$file"
+}
 
 # Standard activation enables Mise's environment hook.
 if (( ${+commands[mise]} )); then
