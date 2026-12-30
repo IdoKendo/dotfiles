@@ -1,3 +1,6 @@
+# Keep the completion cache valid across nested shells before /etc/zshrc runs compinit.
+typeset -U fpath FPATH
+
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_STATE_HOME="$HOME/.local/state"
