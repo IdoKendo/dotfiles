@@ -1,14 +1,31 @@
 #!/usr/bin/env zsh
 
-# Fetch remote branches and prune deleted ones
-git fetch -p || exit $?
+if (( $# )) && [[ $# != 1 || $1 != --worktrees ]]; then
+  print -u2 'Usage: git-cleanup [--worktrees]'
+  exit 2
+fi
 
-# Skip branches checked out in any worktree, even if their origin upstream is gone.
+git fetch -p origin || exit $?
+
 setopt pipefail
 LC_ALL=C git for-each-ref refs/heads \
-  --format='%(refname:lstrip=2):%(upstream:remotename):%(upstream:track):%(if)%(worktreepath)%(then)in-use%(end)' |
-  while IFS=: read -r branch remote tracking worktree; do
-    if [[ $remote == origin && $tracking == '[gone]' && -z $worktree ]]; then
-      git branch -D -- "$branch" || exit $?
+  --format='%(HEAD):%(refname:lstrip=2):%(upstream:remotename):%(upstream:track):%(objectname)%00%(worktreepath)%00' |
+  while IFS=: read -r -d '' head branch remote tracking tip &&
+        IFS= read -r -d '' worktree && IFS= read -r; do
+    [[ $head != '*' && $remote == origin && $tracking == '[gone]' ]] || continue
+    if [[ -n $worktree ]]; then
+      [[ $1 == --worktrees && -f $worktree/.git ]] || continue
+      published=$(git for-each-ref --contains="$tip" --count=1 --format='%(refname)' refs/remotes/origin) || exit $?
+      changes=$(git -C "$worktree" status --porcelain --ignored --untracked-files=normal) || exit $?
+      if [[ -z $published || -n $changes ]]; then
+        print -ru2 -- "Keeping $branch: unpublished commits or local files"
+        continue
+      fi
+      [[ $(git -C "$worktree" symbolic-ref -q HEAD) == "refs/heads/$branch" ]] || continue
+      [[ $(git -C "$worktree" rev-parse HEAD) == "$tip" ]] || continue
+      git worktree remove -- "$worktree" || exit $?
+      print -r -- "Removed worktree $worktree"
     fi
+    [[ $(git rev-parse --verify "refs/heads/$branch") == "$tip" ]] || continue
+    git branch -D -- "$branch" || exit $?
   done
